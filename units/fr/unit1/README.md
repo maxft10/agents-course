@@ -2,7 +2,6 @@
 
 Vous pouvez accéder à l'Unité 1 sur hf.co/learn 👉 <a href="https://hf.co/learn/agents-course/unit1/introduction">ici</a>
 
-<!--
 | Titre | Description |
 |-------|-------------|
 | [Définition d'un Agent](1_definition_of_an_agent.md) | Exemple général de ce que les agents peuvent faire sans jargon technique. |
@@ -16,4 +15,4 @@ Vous pouvez accéder à l'Unité 1 sur hf.co/learn 👉 <a href="https://hf.co/l
 | [Observations](9_observations.md) | Explication des observations et de l'ajout du résultat pour réflexion. |
 | [Quiz](10_quizz.md) | Contient des quiz pour tester la compréhension des concepts. |
 | [Cas d'Utilisation Simple](11_simple_use_case.md) | Fournit un exercice de cas d'utilisation simple utilisant datetime et une fonction Python comme outil. |
--->
+
