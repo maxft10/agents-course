@@ -192,11 +192,11 @@ La séquence d'entrée que vous fournissez à un LLM est appelée _prompt_. Une 
 
 ## Comment sont entraînés les LLM ?
 
-Les LLM sont entraînés sur de grands ensembles de données textuelles, où ils apprennent à prédire le mot suivant dans une séquence grâce à un objectif d'apprentissage autosupervisé ou de modélisation du langage masqué.
+Les LLM sont entraînés sur de grands ensembles de données textuelles. Ils y apprennent à prédire le *token* suivant d'une séquence : c'est un apprentissage **autosupervisé**, car les réponses attendues se trouvent directement dans le texte, sans annotation humaine. Certains modèles, comme BERT, sont plutôt entraînés à retrouver des *tokens* masqués au milieu d'une phrase (**modélisation du langage masqué**).
 
-Grâce à cet apprentissage autosupervisé, le modèle apprend la structure de la langue et les **motifs sous-jacents du texte, ce qui lui permet de généraliser à des données inédites**.
+Grâce à cet apprentissage, le modèle assimile la structure de la langue et les **motifs sous-jacents du texte, ce qui lui permet de généraliser à des données inédites**.
 
-Après ce _pré-entraînement_ initial, les LLM peuvent être spécialisé via un apprentissage supervisé pour réaliser des tâches spécifiques. Par exemple, certains modèles sont entraînés pour des structures conversationnelles ou l'utilisation d'outils, tandis que d'autres se concentrent sur la classification ou la génération de code.
+Après ce *pré-entraînement*, les LLM peuvent être spécialisés par un **apprentissage supervisé** (*fine-tuning*) pour réaliser des tâches précises. Par exemple, certains modèles sont entraînés à suivre une conversation ou à utiliser des outils, tandis que d'autres se concentrent sur la classification ou la génération de code.
 
 ## Comment puis-je utiliser les LLM ?
 
