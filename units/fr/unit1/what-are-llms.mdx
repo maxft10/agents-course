@@ -71,7 +71,13 @@ Vous pouvez expérimenter (en anglais) avec différents *tokenizers* avec l'appl
 	height="450"
 ></iframe>
 
-Chaque LLM possède des ***tokens* spéciaux** propres au modèle. Le LLM utilise ces *tokens* pour ouvrir et fermer les composants structurés de sa génération. Par exemple, pour indiquer le début ou la fin d'une séquence, d'un message ou d'une réponse. De plus, les instructions (ou *prompt*) que nous passons au modèle sont également structurées avec des *tokens* spéciaux. Le plus important d'entre eux est le ***token* de fin de séquence** (EOS).
+Chaque LLM possède des ***tokens* spéciaux**, propres à chaque modèle. Ils servent de **balises** pour délimiter les différentes parties d'un texte : le début ou la fin d'une séquence, d'un message ou d'une réponse.
+
+Ces balises sont utilisées à la fois :
+- par le **modèle**, pour structurer ce qu'il génère ;
+- dans les **instructions** (*prompt*) qu'on lui envoie, pour séparer par exemple le message de l'utilisateur de celui du système.
+
+Le plus important est le ***token* de fin de séquence** (EOS, *End Of Sequence*) : quand le modèle le génère, il s'arrête d'écrire.
 
 Les formes des tokens *spéciaux* varient grandement selon les fournisseurs de modèles.
 
