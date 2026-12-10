@@ -55,8 +55,9 @@ Bien que les modèles de langage de grande taille existent sous différentes for
 | **Gemma**       | Google                              |
 | **Mistral**     | Mistral                             |
 
-Le principe fondamental d'un LLM est simple mais très efficace : **son objectif est de prédire le *token* suivant, étant donné une séquence de *tokens* précédents**. 
-Un *token* est l'unité d'information avec laquelle travaille un LLM. Vous pouvez considérer un *token* comme s'il s'agissait d'un mot, mais pour des raisons d'efficacité, les LLM n'utilisent pas des mots entiers.
+Le principe d'un LLM est simple mais très efficace : **à partir d'une suite de *tokens*, il prédit le *token* suivant**.
+
+Un ***token*** est l'unité de base que manipule un LLM. Ce n'est pas forcément un mot entier : il peut s'agir d'un mot, d'un morceau de mot ou d'un signe de ponctuation. Pour des raisons d'efficacité, les LLM ne travaillent pas uniquement avec des mots entiers.
 
 Par exemple, alors que l'anglais compte environ 600 000 mots, un LLM peut avoir un vocabulaire d'environ 32 000 *tokens* (comme c'est le cas avec Llama 2). La tokenisation fonctionne souvent sur des unités sous-mot pouvant être combinées.
 
