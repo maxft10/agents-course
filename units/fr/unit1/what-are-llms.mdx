@@ -131,10 +131,11 @@ On dit que les LLM sont **autoregressifs**, ce qui signifie que **la sortie d'un
 
 En d'autres termes, un LLM décodera le texte jusqu'à atteindre le *token EOS*. Mais que se passe-t-il lors d'une boucle de décodage unique ?
 
-Bien que le processus complet puisse être assez technique dans le cadre de l'apprentissage des agents, voici un aperçu succinct :
+Sans entrer dans les détails techniques, un LLM fonctionne en trois étapes :
 
-- Une fois le texte d'entrée **tokenisé**, le modèle calcule une représentation de la séquence qui capture des informations sur la signification et la position de chaque *token*.
-- Cette représentation est ensuite traitée par le modèle pour produire des scores classant la probabilité que chaque *token* de son vocabulaire soit le suivant dans la séquence.
+1. **Tokenisation** : le texte d'entrée est découpé en *tokens*.
+2. **Représentation** : le modèle transforme chaque token en vecteurs de nombres qui codent son **sens** et sa **position** dans la phrase. C'est là qu'intervient l'attention.
+3. **Prédiction** : à partir de ces représentations, le modèle attribue un score à **chaque token de son vocabulaire**. Le score indique la probabilité que ce token soit le suivant, et le modèle en choisit un.
 
 <img src="https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/DecodingFinal.gif" alt="Gif visuel du décodage" width="60%">
 
