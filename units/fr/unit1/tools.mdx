@@ -294,14 +294,20 @@ Les outils jouent un rôle crucial dans l'amélioration des capacités des agent
 
 ### *Model Context Protocol* (MCP) : une interface d'outils unifiée
 
-*Model Context Protocol* (MCP) est un **protocole ouvert** qui standardise la manière dont les applications **fournissent des outils aux LLM**.
-MCP offre :
+Le *Model Context Protocol* (MCP) est un **protocole ouvert** qui définit une **manière standard de fournir des outils aux LLM**.
 
-- Une liste croissante d'intégrations pré-construites que votre LLM peut directement utiliser
-- La flexibilité de changer entre fournisseurs et vendeurs de LLM
-- Les meilleures pratiques pour sécuriser vos données dans votre infrastructure
+Sans MCP, chaque *framework* a son propre format d'outil : un outil écrit pour l'un doit être réécrit pour l'autre. Avec MCP, un outil est publié une seule fois par un **serveur MCP**, et **tout *framework* ou application compatible MCP peut l'utiliser directement**.
 
-Cela signifie que **tout *framework* intégrant MCP peut utiliser les outils définis dans le protocole**, éliminant le besoin de réimplémenter la même interface d'outils pour chaque *framework*.
+MCP apporte :
+- des **intégrations prêtes à l'emploi** (GitHub, Slack, bases de données…) ;
+- la **liberté de changer de LLM ou de *framework*** sans réécrire ses outils ;
+- de **bonnes pratiques de sécurité** : le serveur peut tourner dans sa propre infrastructure, les données restent chez soi.
+
+<Tip>
+
+**Analogie** : MCP est aux outils des LLM ce que l'USB est aux périphériques : une prise commune qui permet de tout brancher partout.
+
+</Tip>
 
 Si vous voulez approfondir MCP, vous pouvez consulter notre [cours gratuit sur MCP](https://huggingface.co/learn/mcp-course/).
 
