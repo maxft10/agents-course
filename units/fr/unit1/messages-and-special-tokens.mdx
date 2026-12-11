@@ -8,7 +8,9 @@ Tout comme avec ChatGPT, les utilisateurs interagissent généralement avec les 
 >  
 > **A** : C'est exact ! Mais il s'agit en réalité d'une abstraction de l'interface utilisateur. Avant d'être injectés dans le LLM, tous les messages de la conversation sont concaténés en un seul prompt. Le modèle ne « se souvient » pas de la conversation : il la lit en intégralité à chaque fois.
 
-Jusqu'à présent, nous avons parlé des *prompts* comme étant la séquence de *tokens* envoyée dans le modèle. Mais lorsque vous discutez avec des systèmes tels que ChatGPT ou Hugging Chat, **vous échangez en réalité des messages**. En coulisses, ces messages sont **concaténés et formatés en un *prompt* que le modèle peut comprendre**.
+Jusqu'ici, on a présenté le *prompt* comme une suite de *tokens* envoyée au modèle. Mais quand on discute avec ChatGPT ou HuggingChat, on n'envoie pas un simple texte : **on échange des messages**, chacun avec un rôle (système, utilisateur, assistant).
+
+En coulisses, ces messages sont **assemblés et mis en forme en un seul *prompt*** que le modèle peut lire. Ce sont les *tokens* spéciaux qui marquent où commence et où finit chaque message.
 
 <figure>
 <img src="https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/assistant.jpg" alt="Derrière les patrons"/>
