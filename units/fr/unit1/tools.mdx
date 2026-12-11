@@ -303,6 +303,18 @@ MCP apporte :
 - la **liberté de changer de LLM ou de *framework*** sans réécrire ses outils ;
 - de **bonnes pratiques de sécurité** : le serveur peut tourner dans sa propre infrastructure, les données restent chez soi.
 
+Un **serveur MCP** est un programme qui met à disposition d'une application des outils, des données et des modèles de prompts, selon le *Model Context Protocol*. Il échange avec l'application des messages **JSON-RPC 2.0**, en local (*stdio*) ou à distance (*HTTP*).
+
+L'architecture MCP comporte trois rôles :
+- l'**hôte** : l'application qui contient le LLM ;
+- le **client** : la connexion, créée par l'hôte, vers un serveur (une par serveur) ;
+- le **serveur** : le programme qui fournit les capacités.
+
+Un serveur peut exposer trois types de capacités :
+- des **outils** (*tools*) : des fonctions que le modèle peut appeler ;
+- des **ressources** (*resources*) : des données que l'application peut lire ;
+- des **prompts** : des modèles de messages réutilisables.
+
 <Tip>
 
 **Analogie** : MCP est aux outils des LLM ce que l'USB est aux périphériques : une prise commune qui permet de tout brancher partout.
