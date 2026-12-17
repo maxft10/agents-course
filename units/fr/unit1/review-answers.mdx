@@ -1,59 +1,143 @@
-# Questions de cours – Unité 1 : Introduction aux agents
+# Réponses – Unité 1 : Introduction aux agents
 
 ## Agent
 
 ### Qu'est-ce qu'un agent ? Donnez-en aussi la définition formelle.
 
+Un agent est un système qui s'appuie sur un modèle d'IA pour raisonner, planifier et interagir avec son environnement.
+
+**Définition formelle** : un agent est un système qui utilise un modèle d'IA pour interagir avec son environnement afin d'atteindre un objectif défini par l'utilisateur.
+
 ### Que désignent le « cerveau » et le « corps » d'un agent ?
+
+Le **cerveau** de l'agent est le modèle d'IA (en général un LLM) : c'est lui qui raisonne et planifie les actions.
+
+Le **corps** de l'agent représente les capacités et les outils dont il dispose pour agir.
 
 ### Comment un modèle d'IA agit-il sur son environnement ?
 
+Un modèle d'IA agit sur son environnement grâce à des **outils** : des fonctions que l'agent peut appeler pour effectuer des actions au cours d'une tâche (chercher sur le web, envoyer un e-mail, lire un fichier…).
+
 ### Quels types de tâches un agent peut-il réaliser ?
+
+Un agent peut réaliser toutes les tâches que ses outils lui permettent d'effectuer. La portée de ses actions dépend donc de ses capacités et des outils mis à sa disposition.
 
 ## LLM
 
 ### Qu'est-ce qu'un LLM ?
 
+Un LLM (*Large Language Model*, ou grand modèle de langage) est un modèle d'IA spécialisé dans la compréhension et la génération de texte : il prend du texte en entrée et produit du texte en sortie. Il est entraîné sur d'immenses quantités de données textuelles pour apprendre à reconnaître les motifs, les structures et même les nuances du langage. Il comporte généralement des **milliards de paramètres**.
+
 ### Qu'est-ce qu'un *transformer* ? Citez-en les trois types.
+
+Un *transformer* est l'architecture de réseau de neurones sur laquelle reposent les LLM. Il en existe trois types :
+
+- **Encodeur** : prend du texte en entrée et produit une représentation dense (un vecteur) de ce texte. Utilisé pour la classification de texte, la recherche sémantique ou la reconnaissance d'entités nommées. Exemple : BERT.
+- **Décodeur** : prédit le *token* suivant à partir des *tokens* précédents, un *token* à la fois. Utilisé pour générer du texte ou du code. Exemple : Llama. **La plupart des LLM sont des décodeurs.**
+- **Séquence-à-séquence (encodeur-décodeur)** : l'encodeur extrait une représentation contextuelle du texte d'entrée, puis le décodeur génère une sortie à partir de cette représentation. Utilisé pour le résumé, la paraphrase ou la traduction. Exemple : T5.
 
 ### Quel est le principe de fonctionnement d'un LLM ?
 
+Le principe d'un LLM est de **prédire le *token* suivant à partir des *tokens* précédents**.
+
 ### Qu'est-ce qu'un *token* ? Un *token* spécial ? Le *token* de fin de séquence (EOS) ?
+
+Un ***token*** est l'unité de base que manipule un LLM. Ce n'est pas forcément un mot entier : il peut s'agir d'un mot, d'un morceau de mot ou d'un signe de ponctuation.
+
+Un ***token* spécial** est un *token* propre à chaque modèle qui sert de balise pour structurer le texte : il marque le début ou la fin d'une séquence, d'un message ou d'une réponse.
+
+Le ***token* EOS** (*End Of Sequence*) marque la fin de la séquence générée. Le LLM prédit les *tokens* les uns après les autres, et s'arrête lorsqu'il prédit le *token* EOS.
 
 ### Pourquoi dit-on que les LLM sont autorégressifs ?
 
+On dit que les LLM sont autorégressifs car **la sortie d'une passe devient l'entrée de la suivante** : chaque *token* prédit est ajouté à la séquence d'entrée pour prédire le *token* suivant.
+
 ### Décrivez la boucle de décodage d'un LLM.
+
+1. Le texte d'entrée est **tokenisé**.
+2. Le modèle calcule une **représentation** de la séquence, qui code le sens et la position de chaque *token*.
+3. À partir de cette représentation, il attribue un **score à chaque *token* de son vocabulaire** : la probabilité qu'il soit le suivant.
+4. Un *token* est **choisi** (le plus probable, ou tiré au hasard selon les probabilités) et **ajouté** à la séquence.
+5. On recommence à l'étape 2, jusqu'à ce que le modèle génère le *token* **EOS**.
 
 ### Qu'est-ce que l'attention ? Au final, que fait un LLM ?
 
+L'**attention** est le mécanisme par lequel le LLM détermine quels mots d'une phrase sont les plus importants les uns pour les autres, afin de comprendre le contexte de cette phrase.
+
+**Au final**, un LLM ne fait qu'une chose : il prédit le *token* suivant à partir de la séquence d'entrée, en s'appuyant sur les *tokens* les plus importants. La formulation du *prompt* influence donc directement la réponse.
+
 ### Comment les LLM sont-ils entraînés ?
+
+1. **Pré-entraînement** : le modèle est entraîné sur de grands ensembles de données textuelles à prédire le *token* suivant. C'est un apprentissage **autosupervisé** : les réponses attendues sont dans le texte lui-même, sans annotation humaine. Il apprend ainsi la structure de la langue et peut généraliser à des données inédites.
+2. **Affinage (*fine-tuning*)** : le modèle est ensuite spécialisé par **apprentissage supervisé** pour des tâches précises : suivre une conversation, utiliser des outils, classifier du texte, générer du code…
 
 ## Messages et *tokens* spéciaux
 
 ### Comment les *prompts* envoyés au modèle sont-ils traités ?
 
+Quand on discute avec un LLM, on n'envoie pas un simple texte : on échange des **messages**, chacun ayant un rôle (*system*, *user*, *assistant*).
+
+En coulisses, ces messages sont assemblés et mis en forme en **un seul *prompt*** que le modèle peut lire, à l'aide de *tokens* spéciaux qui délimitent chaque message.
+
 ### Qu'est-ce qu'un modèle de conversation (*chat template*) ? À quoi sert-il ?
+
+Un ***chat template*** est un modèle de mise en forme qui convertit une liste de messages en un *prompt* au format attendu par un LLM précis, avec ses propres *tokens* spéciaux.
+
+Il fait le lien entre la conversation (une liste de messages avec des rôles) et le texte brut que le modèle reçoit réellement. Comme chaque modèle a son propre format, le *chat template* garantit que le *prompt* est toujours correctement structuré.
 
 ### Que sont les messages système ?
 
+Les **messages système** (*system prompt*) définissent le **comportement du modèle** pour toute la conversation : son rôle, son ton, ses règles. Dans un agent, ils contiennent aussi la **description des outils disponibles** et le format dans lequel le modèle doit les appeler.
+
 ### Quelle est la différence entre un modèle de base et un modèle instruit ?
+
+Un **modèle de base** est seulement pré-entraîné à prédire le *token* suivant sur du texte brut : il complète du texte, mais ne sait pas spécialement répondre à une question ou suivre une consigne.
+
+Un **modèle instruit** (*instruct model*) est un modèle de base affiné pour **suivre des instructions** et mener une conversation.
 
 ### Que faut-il faire pour qu'un modèle de base se comporte comme un modèle instruit ?
 
+Il faut **mettre en forme les *prompts* de manière cohérente**, dans un format que le modèle peut comprendre : c'est le rôle des *chat templates*. Pour un résultat fiable, on l'**affine** (*fine-tuning*) sur des exemples de conversations dans ce format.
+
 ### Qu'est-ce que ChatML ?
+
+**ChatML** est un format de *chat template* qui délimite chaque message avec les *tokens* spéciaux `<|im_start|>` et `<|im_end|>`, suivis du rôle (*system*, *user*, *assistant*). Il est utilisé notamment par SmolLM2 et Qwen.
 
 ## Outils
 
 ### Qu'est-ce qu'un outil ?
 
+Un **outil** est une fonction mise à la disposition du LLM pour effectuer une action : faire un calcul, chercher sur le web, appeler une API…
+
 ### Comment fonctionnent les outils ?
 
+Un LLM ne peut que **générer du texte** : il ne peut pas exécuter lui-même un outil.
+
+1. Quand il a besoin d'un outil, le LLM génère un **texte décrivant l'appel** (nom de l'outil et arguments).
+2. L'agent **lit ce texte** et **exécute** l'outil correspondant.
+3. Le **résultat** est renvoyé au LLM sous forme de nouveau message.
+4. Le LLM utilise ce résultat pour continuer sa réponse.
+
 ### Comment fournit-on des outils à un LLM ?
+
+On fournit au LLM une **description textuelle de chaque outil dans le *prompt* système** : son nom, ce qu'il fait, ses arguments et leur type, et ce qu'il renvoie. Cette description doit être précise et toujours au même format.
+
+En Python, on peut la générer automatiquement : un décorateur `@tool` lit le nom, la docstring et les annotations de type de la fonction (avec le module `inspect`) et crée un objet `Tool`, dont la méthode `to_string()` produit la description.
 
 ## MCP
 
 ### Qu'est-ce que MCP ? Qu'est-ce qu'un serveur MCP ?
 
+**MCP** (*Model Context Protocol*) est un **protocole ouvert** qui définit une manière standard de fournir des outils aux LLM.
+
+Un **serveur MCP** est un programme qui met à disposition d'une application des outils, des données et des modèles de *prompts*, selon le protocole MCP. Il échange avec l'application des messages JSON-RPC 2.0, en local (*stdio*) ou à distance (*HTTP*).
+
 ### Que se passe-t-il sans MCP ?
 
+Sans MCP, chaque *framework* a son propre format d'outil : il faut **réécrire chaque outil pour chaque *framework***. Avec MCP, un outil est publié une seule fois par un serveur MCP, et toute application compatible MCP peut l'utiliser directement.
+
 ### Décrivez l'architecture MCP (hôte, client MCP, serveur MCP).
+
+- **Hôte** : l'application qui contient le LLM (Claude Desktop, un IDE, un agent…).
+- **Client MCP** : le composant de l'hôte qui établit et maintient la connexion avec **un** serveur MCP. Un hôte connecté à trois serveurs a donc trois clients.
+- **Serveur MCP** : le programme qui met à disposition les outils, les données et les modèles de *prompts*.
